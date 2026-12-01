@@ -1,0 +1,152 @@
+﻿{
+    "info":  {
+                 "name":  "Full Stack Registration API",
+                 "description":  "API testing for Angular, Node.js, Express and MySQL",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "item":  [
+                 {
+                     "name":  "GET - Get All Registrations",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/register"
+                                 },
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027GET status is 200\u0027, function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});",
+                                                                   "pm.test(\u0027Response is an array\u0027, function () {",
+                                                                   "    pm.expect(pm.response.json()).to.be.an(\u0027array\u0027);",
+                                                                   "});",
+                                                                   "pm.test(\u0027Registration records contain required fields\u0027, function () {",
+                                                                   "    pm.response.json().forEach(function (record) {",
+                                                                   "        pm.expect(record).to.have.property(\u0027id\u0027);",
+                                                                   "        pm.expect(record).to.have.property(\u0027name\u0027);",
+                                                                   "        pm.expect(record).to.have.property(\u0027email\u0027);",
+                                                                   "        pm.expect(record).to.have.property(\u0027phone\u0027);",
+                                                                   "        pm.expect(record).to.have.property(\u0027address\u0027);",
+                                                                   "    });",
+                                                                   "});"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "POST - Create Registration",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"name\": \"Rahul\",\n  \"email\": \"rahul123@gmail.com\",\n  \"phone\": \"9876543212\",\n  \"address\": \"Hyderabad\"\n}"
+                                              },
+                                     "url":  "{{baseUrl}}/api/register"
+                                 },
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027POST status is 201\u0027, function () {",
+                                                                   "    pm.response.to.have.status(201);",
+                                                                   "});",
+                                                                   "pm.test(\u0027Success message is returned\u0027, function () {",
+                                                                   "    pm.expect(pm.response.json().message).to.eql(\u0027Registration saved successfully!\u0027);",
+                                                                   "});",
+                                                                   "pm.test(\u0027Registration ID is returned\u0027, function () {",
+                                                                   "    pm.expect(pm.response.json().registrationId).to.be.a(\u0027number\u0027);",
+                                                                   "});",
+                                                                   "pm.collectionVariables.set(\u0027registrationId\u0027, pm.response.json().registrationId);"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "PUT - Update Registration",
+                     "request":  {
+                                     "method":  "PUT",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"name\": \"Rahul Updated\",\n  \"email\": \"rahul.updated@gmail.com\",\n  \"phone\": \"9876543212\",\n  \"address\": \"Hyderabad\"\n}"
+                                              },
+                                     "url":  "{{baseUrl}}/api/register/{{registrationId}}"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027PUT status is 200\u0027, function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});",
+                                                                   "pm.test(\u0027Update success message returned\u0027, function () {",
+                                                                   "    pm.expect(pm.response.json().message).to.eql(\u0027Registration updated successfully!\u0027);",
+                                                                   "});",
+                                                                   "pm.test(\u0027Correct registration ID returned\u0027, function () {",
+                                                                   "    pm.expect(pm.response.json().registrationId).to.eql(Number(pm.collectionVariables.get(\u0027registrationId\u0027)));",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "DELETE - Delete Registration",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/register/{{registrationId}}"
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027DELETE status is 200\u0027, function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});",
+                                                                   "pm.test(\u0027Delete success message returned\u0027, function () {",
+                                                                   "    pm.expect(pm.response.json().message).to.eql(\u0027Registration deleted successfully!\u0027);",
+                                                                   "});",
+                                                                   "pm.test(\u0027Correct registration ID returned\u0027, function () {",
+                                                                   "    pm.expect(pm.response.json().registrationId).to.eql(Number(pm.collectionVariables.get(\u0027registrationId\u0027)));",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 }
+             ],
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:5000"
+                     }
+                 ]
+}

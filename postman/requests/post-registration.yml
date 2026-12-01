@@ -1,0 +1,16 @@
+$kind: http-request
+url: http://localhost:5000/api/register
+method: POST
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |
+    {
+      "name": "Rahul",
+      "email": "rahul123@gmail.com",
+      "phone": "9876543212",
+      "address": "Hyderabad"
+    }

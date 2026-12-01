@@ -1,0 +1,4 @@
+$kind: collection
+description: API testing for Angular, Node.js, Express and MySQL
+variables:
+  baseUrl: http://localhost:5000

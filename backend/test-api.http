@@ -1,0 +1,12 @@
+
+### Test Registration API
+
+POST http://localhost:5000/api/register
+Content-Type: application/json
+
+{
+    "name": "Pavan",
+    "email": "pavan@gmail.com",
+    "phone": "9876543210",
+    "address": "Hyderabad"
+}

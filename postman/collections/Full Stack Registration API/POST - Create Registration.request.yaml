@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Rahul",
+      "email": "rahul123@gmail.com",
+      "phone": "9876543212",
+      "address": "Hyderabad"
+    }
+order: 2000
